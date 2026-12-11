@@ -44,8 +44,10 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
 .scene:not(.on) .card{animation:none}
 @keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(40deg) scale(.9)}to{opacity:1;transform:none}}
 .grid{animation:none!important;opacity:1!important}
-.stage-bee{position:relative;width:min(80vw,520px);height:180px;margin-bottom:.4em}
-.stage-bee>svg{width:100%;height:100%;overflow:visible}
+#pollen{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scene>*:not(.stage-bee){position:relative;z-index:1}
+.stage-bee{position:absolute;top:0;left:0;width:100%;height:33.33%;pointer-events:none;z-index:0}
+.stage-bee>svg{width:100%;height:auto;display:block;overflow:visible;opacity:.72}
 .bee-sprite{font-size:clamp(48px,9vw,80px);overflow:visible}
 .bee-wing{transform-box:fill-box;transform-origin:bottom center;animation:flutter .15s ease-in-out infinite alternate}
 @keyframes flutter{from{transform:scaleY(1) rotate(-8deg)}to{transform:scaleY(.55) rotate(10deg)}}
@@ -81,6 +83,7 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
 <body>
 <div id="brand">thegyro.science</div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<canvas id="pollen" aria-hidden="true"></canvas>
 <div id="stage">
  <section class="scene">
   <h1>Beyond the <em>Human Brain</em></h1>
@@ -95,27 +98,33 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
  </section>
  <section class="scene">
   <div class="tag">Bumblebee cognition</div>
-  <div class="stage-bee"><svg id="bee-svg" viewBox="0 -15 600 180" aria-hidden="true">
-   <path id="beePath" d="M20 100 C120 0 200 140 300 60 S460 20 500 90 L570 90" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>
-   <line x1="516" y1="100" x2="562" y2="100" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/>
-   <line x1="516" y1="96.5" x2="516" y2="103.5" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
-   <line x1="562" y1="96.5" x2="562" y2="103.5" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
-   <circle cx="570" cy="90" r="8.5" fill="var(--acc2)" opacity=".25"/>
-   <circle cx="570" cy="90" r="5" fill="var(--acc2)" stroke="var(--acc)" stroke-width="1.5"/>
+  <div class="stage-bee"><svg id="bee-svg" viewBox="0 0 1000 300" aria-hidden="true">
+   <path id="beePath" d="M0 155 C110 155 225 125 315 88 C380 58 360 22 312 34 C264 46 288 102 385 116 C460 128 475 76 540 78 C605 80 625 152 685 152 L950 152" fill="none" stroke="var(--line)" stroke-width="2.6" stroke-dasharray="9 11"/>
    <g>
-    <animateTransform attributeName="transform" type="translate" dur="5.5s" repeatCount="indefinite" values="0 0;0 0;33 0;33 0;0 0;0 0" keyTimes="0;0.65;0.74;0.92;0.96;1"/>
-    <animate attributeName="opacity" dur="5.5s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;0.88;0.92;0.95;0.97;1"/>
-    <g transform="translate(524,90)">
-     <circle r="7.5" fill="var(--acc)" stroke="var(--fg)" stroke-width="1.2"/>
-     <path d="M-3.8 -1.8 A4.5 4.5 0 0 1 2.8 -3.8" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" opacity=".8">
-      <animateTransform attributeName="transform" type="rotate" dur="5.5s" repeatCount="indefinite" values="0;0;250;250;0;0" keyTimes="0;0.65;0.74;0.92;0.96;1"/>
+    <path d="M535 154 Q532 170 536 184" fill="none" stroke="var(--line)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M534 170 Q545 162 549 169 Q541 174 534 170 Z" fill="var(--line)" opacity=".75"/>
+    <circle cx="535" cy="136" r="5.2" fill="var(--acc2)"/><circle cx="542.6" cy="141.5" r="5.2" fill="var(--acc2)"/><circle cx="539.7" cy="150.5" r="5.2" fill="var(--acc2)"/><circle cx="530.3" cy="150.5" r="5.2" fill="var(--acc2)"/><circle cx="527.4" cy="141.5" r="5.2" fill="var(--acc2)"/>
+    <circle cx="535" cy="144" r="4.5" fill="var(--acc)" stroke="var(--fg)" stroke-width="1"/>
+   </g>
+   <line x1="735" y1="164" x2="895" y2="164" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round"/>
+   <line x1="735" y1="159" x2="735" y2="169" stroke="var(--line)" stroke-width="2.6" stroke-linecap="round"/>
+   <line x1="895" y1="159" x2="895" y2="169" stroke="var(--line)" stroke-width="2.6" stroke-linecap="round"/>
+   <circle cx="950" cy="152" r="14" fill="var(--acc2)" opacity=".25"/>
+   <circle cx="950" cy="152" r="7.5" fill="var(--acc2)" stroke="var(--acc)" stroke-width="2"/>
+   <g>
+    <animateTransform attributeName="transform" type="translate" dur="6.5s" repeatCount="indefinite" values="0 0;0 0;120 0;120 0;0 0;0 0" keyTimes="0;0.639;0.718;0.91;0.95;1"/>
+    <animate attributeName="opacity" dur="6.5s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;0.88;0.92;0.95;0.97;1"/>
+    <g transform="translate(760,152)">
+     <circle r="12" fill="var(--acc)" stroke="var(--fg)" stroke-width="1.6"/>
+     <path d="M-6 -2.8 A7 7 0 0 1 4.5 -6" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" opacity=".8">
+      <animateTransform attributeName="transform" type="rotate" dur="6.5s" repeatCount="indefinite" values="0;0;573;573;0;0" keyTimes="0;0.639;0.718;0.91;0.95;1"/>
      </path>
     </g>
    </g>
    <g>
-    <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;0;0" keyTimes="0;0.74;0.92;0.96;1" calcMode="linear"><mpath href="#beePath"/></animateMotion>
-    <animate attributeName="opacity" dur="5.5s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;0.88;0.92;0.95;0.97;1"/>
-    <svg class="bee-sprite" viewBox="-18 -16 36 32" x="-0.5em" y="-0.44em" width="1em" height="0.89em">
+    <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1;0;0" keyTimes="0;0.78;0.90;0.95;1" calcMode="linear"><mpath href="#beePath"/></animateMotion>
+    <animate attributeName="opacity" dur="6.5s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;0.88;0.92;0.95;0.97;1"/>
+    <svg class="bee-sprite" viewBox="-22 -18 44 36" x="-0.5em" y="-0.41em" width="1em" height="0.82em">
      <path d="M-12 0 L-16 0" stroke="var(--fg)" stroke-width="1.6" stroke-linecap="round"/>
      <ellipse class="bee-wing" cx="-2" cy="-9" rx="5.5" ry="8.5" fill="var(--fg)" opacity=".55"/>
      <ellipse cx="-1" cy="0" rx="11" ry="7.5" fill="var(--acc2)" stroke="var(--coffee2)" stroke-width="1.2"/>
@@ -225,14 +234,26 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
 <script>
 const sc=[...document.querySelectorAll('.scene')],D=[7000,6500,8500,7500,8500,9000,7500,8000,8000];
 let i=0,t=0,playing=true,last=performance.now();
-const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),beeSvg=document.getElementById('bee-svg'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),beeSvg=document.getElementById('bee-svg'),pollen=document.getElementById('pollen'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 const total=D.reduce((a,b)=>a+b,0);
+const pCtx=pollen.getContext('2d'),pList=[];
+let pW=0,pH=0,pRaf=0,pLast=performance.now(),pAcc='#f2a679';
+function readAcc(){pAcc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#f2a679'}
+function resizePollen(){const dpr=Math.min(devicePixelRatio||1,2);pW=innerWidth;pH=innerHeight;pollen.width=Math.round(pW*dpr);pollen.height=Math.round(pH*dpr);pCtx.setTransform(dpr,0,0,dpr,0,0);readAcc();if(!pList.length){for(let k=0;k<50;k++)pList.push({x:Math.random()*pW,y:Math.random()*pH,r:1.4+Math.random()*2.2,a:.12+Math.random()*.22,vx:8+Math.random()*12,vy:-3+Math.random()*6,freq:.35+Math.random()*.55,ph:Math.random()*Math.PI*2})}}
+function drawPollen(dt,sec){pCtx.clearRect(0,0,pW,pH);pCtx.fillStyle=pAcc;for(const p of pList){if(dt>0){p.x+=p.vx*dt;p.y+=(p.vy+Math.sin(sec*p.freq+p.ph)*5)*dt;if(p.x>pW+8)p.x=-8;if(p.y>pH+8)p.y=-8;else if(p.y<-8)p.y=pH+8}pCtx.globalAlpha=p.a;pCtx.beginPath();pCtx.arc(p.x,p.y,p.r,0,Math.PI*2);pCtx.fill()}pCtx.globalAlpha=1}
+function pollenLoop(now){if(document.hidden||rm.matches){pRaf=0;return}const dt=Math.min((now-pLast)/1000,.1);pLast=now;drawPollen(dt,now/1000);pRaf=requestAnimationFrame(pollenLoop)}
+function syncPollen(){if(pRaf){cancelAnimationFrame(pRaf);pRaf=0}if(rm.matches){drawPollen(0,0);return}if(!document.hidden){pLast=performance.now();pRaf=requestAnimationFrame(pollenLoop)}}
 function syncBeeMotion(){if(!beeSvg)return;if(rm.matches){beeSvg.setCurrentTime(0);beeSvg.pauseAnimations()}else{beeSvg.unpauseAnimations()}}
+function syncAllMotion(){syncBeeMotion();syncPollen()}
 function show(n){const p=sc[i];sc.forEach(s=>s.classList.remove('on','out'));
  if(p&&n!==i){p.classList.add('out');setTimeout(()=>p.classList.remove('out'),600)}
  const s=sc[n];void s.offsetWidth;s.classList.add('on');i=n;t=0;cnt.textContent=(n+1)+'/'+sc.length;
  if(n===2&&beeSvg&&!rm.matches)beeSvg.setCurrentTime(0)}
-syncBeeMotion();if(rm.addEventListener)rm.addEventListener('change',syncBeeMotion);
+resizePollen();syncAllMotion();
+if(rm.addEventListener)rm.addEventListener('change',syncAllMotion);
+document.addEventListener('visibilitychange',syncPollen);
+addEventListener('resize',()=>{resizePollen();if(rm.matches)drawPollen(0,0)});
+matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{readAcc();if(rm.matches)drawPollen(0,0)});
 function tick(now){const dt=Math.min(now-last,100);last=now;
  if(playing){t+=dt;if(t>=D[i]){if(i<sc.length-1)show(i+1);else{playing=false;pp.textContent='▶';t=D[i]}}}
  fill.style.width=((D.slice(0,i).reduce((a,b)=>a+b,0)+t)/total*100)+'%';
