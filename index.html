@@ -79,15 +79,26 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 .net circle.s{fill:var(--acc2)}
 @keyframes d{to{stroke-dashoffset:0}}
 @keyframes pulse{50%{transform:scale(1.5)}}
-.glow{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0,transparent 70%);animation:breathe 3s ease-in-out infinite;margin-bottom:.4em;display:grid;place-items:center;font-size:64px}
-@keyframes breathe{50%{transform:scale(1.18);opacity:.8}}
+.shared{width:min(86vw,440px);height:clamp(130px,22vh,200px);margin:0 auto .4em;display:block;overflow:visible}
+.shared line{stroke:var(--line);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
+.scene.on .shared line{animation:drawNet 1.2s ease forwards .6s}
+.scene:not(.on) .shared line{animation:none;stroke-dashoffset:120}
+@keyframes drawNet{to{stroke-dashoffset:0}}
+.shared-node{fill:var(--acc);transform-box:fill-box;transform-origin:center}
+.shared-core{fill:#632024;stroke:var(--acc2);stroke-width:1.4;transform-box:fill-box;transform-origin:center}
+.shared-hub{fill:none;stroke:var(--acc2);stroke-width:1.6;opacity:.35;transform-box:fill-box;transform-origin:center}
+.shared-cap{fill:var(--mut);font:14px/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.sig{fill:var(--acc2);filter:drop-shadow(0 0 6px var(--acc))}
+@media (prefers-reduced-motion:no-preference){.scene.on .shared-hub{animation:hubPulse 2.8s ease-in-out infinite 1.4s}.scene.on .shared-core{animation:corePulse .65s ease-out 3.55s 1 forwards}}
+@keyframes hubPulse{0%,62%,100%{transform:scale(1);opacity:.3}78%{transform:scale(1.55);opacity:.95}}
+@keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
 #brand{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);opacity:.95}
 #bar{position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 4vw env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;background:var(--coffee2);color:#f6ede6;font-family:system-ui,sans-serif}
 #bar button{background:var(--skin);color:var(--coffee2);border:0;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.mb-region,.mb-cue,.mb-link,.cc-compass{animation:none!important}.mb-cue{opacity:1;transform:none}.mb-region{opacity:.9;transform:none;filter:drop-shadow(0 0 6px var(--acc))}.mb-link{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.mb-region,.mb-cue,.mb-link,.cc-compass,.shared-hub,.shared-core{animation:none!important}.shared line{animation:none!important;stroke-dashoffset:0}.mb-cue{opacity:1;transform:none}.mb-region{opacity:.9;transform:none;filter:drop-shadow(0 0 6px var(--acc))}.mb-link{opacity:.6}}
 </style>
 </head>
 <body>
@@ -102,7 +113,41 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
  </section>
  <section class="scene">
   <div class="tag">Working principle</div>
-  <div class="glow">🧠</div>
+  <svg id="shared-svg" class="shared" viewBox="0 0 420 200" aria-hidden="true">
+   <defs><linearGradient id="sharedGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="50%" stop-color="var(--acc2)" stop-opacity=".25"/><stop offset="100%" stop-color="var(--line)"/></linearGradient></defs>
+   <rect x="-14" y="6" width="448" height="200" rx="18" fill="url(#sharedGrad)" opacity=".15"/>
+   <g>
+    <line x1="34" y1="100" x2="88" y2="52"/><line x1="34" y1="100" x2="88" y2="148"/>
+    <line x1="88" y1="52" x2="148" y2="36"/><line x1="88" y1="52" x2="148" y2="86"/>
+    <line x1="88" y1="148" x2="148" y2="148"/>
+    <line x1="148" y1="36" x2="210" y2="100"/><line x1="148" y1="86" x2="210" y2="100"/><line x1="148" y1="148" x2="210" y2="100"/>
+    <line x1="386" y1="48" x2="332" y2="34"/><line x1="386" y1="48" x2="332" y2="78"/>
+    <line x1="386" y1="100" x2="332" y2="34"/><line x1="386" y1="100" x2="332" y2="78"/><line x1="386" y1="100" x2="332" y2="122"/><line x1="386" y1="100" x2="332" y2="166"/>
+    <line x1="386" y1="152" x2="332" y2="122"/><line x1="386" y1="152" x2="332" y2="166"/>
+    <line x1="332" y1="34" x2="274" y2="52"/><line x1="332" y1="78" x2="274" y2="52"/><line x1="332" y1="78" x2="274" y2="100"/>
+    <line x1="332" y1="122" x2="274" y2="100"/><line x1="332" y1="122" x2="274" y2="148"/><line x1="332" y1="166" x2="274" y2="148"/>
+    <line x1="274" y1="52" x2="210" y2="100"/><line x1="274" y1="100" x2="210" y2="100"/><line x1="274" y1="148" x2="210" y2="100"/>
+   </g>
+   <circle class="shared-hub" cx="210" cy="100" r="14"/>
+   <g class="shared-node">
+    <circle cx="34" cy="100" r="5.5"/><circle cx="88" cy="52" r="5.5"/><circle cx="88" cy="148" r="5.5"/>
+    <circle cx="148" cy="36" r="5.5"/><circle cx="148" cy="86" r="5.5"/><circle cx="148" cy="148" r="5.5"/>
+    <circle cx="386" cy="48" r="4.8"/><circle cx="386" cy="100" r="4.8"/><circle cx="386" cy="152" r="4.8"/>
+    <circle cx="332" cy="34" r="4.8"/><circle cx="332" cy="78" r="4.8"/><circle cx="332" cy="122" r="4.8"/><circle cx="332" cy="166" r="4.8"/>
+    <circle cx="274" cy="52" r="4.8"/><circle cx="274" cy="100" r="4.8"/><circle cx="274" cy="148" r="4.8"/>
+   </g>
+   <circle class="shared-core" cx="210" cy="100" r="8.5"/>
+   <text class="shared-cap" x="94" y="192" text-anchor="middle">Insect-style wiring</text>
+   <text class="shared-cap" x="320" y="192" text-anchor="middle">Mammal-style wiring</text>
+   <circle class="sig" r="4.5" cx="34" cy="100">
+    <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s" keyPoints="0;1;1" keyTimes="0;0.78;1" calcMode="linear" path="M0 0 L54 -48 L114 -14 L176 0"/>
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" begin="1.4s" values="1;1;1;0;0;1" keyTimes="0;0.05;0.78;0.92;0.97;1"/>
+   </circle>
+   <circle class="sig" r="4.5" cx="386" cy="100">
+    <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.4s" keyPoints="0;1;1" keyTimes="0;0.78;1" calcMode="linear" path="M0 0 L-54 -22 L-112 0 L-176 0"/>
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" begin="1.4s" values="1;1;1;0;0;1" keyTimes="0;0.05;0.78;0.92;0.97;1"/>
+   </circle>
+  </svg>
   <h2>Shared computations?</h2>
   <p>Core mechanisms for learning, memory and decision-making may exist across many species.</p>
   <p class="q">Conserved through evolution, evolved separately, or both.</p>
@@ -247,7 +292,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 <script>
 const sc=[...document.querySelectorAll('.scene')],D=[7000,6500,8500,7500,8500,9000,7500,8000,8000];
 let i=0,t=0,playing=true,last=performance.now();
-const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),beeSvg=document.getElementById('bee-svg'),beeVid=document.querySelector('.bee-vid'),bg=document.getElementById('bg'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),sharedSvg=document.getElementById('shared-svg'),beeSvg=document.getElementById('bee-svg'),beeVid=document.querySelector('.bee-vid'),bg=document.getElementById('bg'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 const total=D.reduce((a,b)=>a+b,0);
 const ctx=bg.getContext('2d');
 let W=0,H=0,bgRaf=0,bgLast=performance.now(),cAcc='#f2a679',cAcc2='#f7c6a3',cLine='#a9b4c4',cGlow='247,198,163';
@@ -353,13 +398,14 @@ function drawBg(dt,sec){
 }
 function bgLoop(now){if(document.hidden||rm.matches){bgRaf=0;return}const dt=Math.min((now-bgLast)/1000,.1);bgLast=now;drawBg(dt,now/1000);bgRaf=requestAnimationFrame(bgLoop)}
 function syncBg(){if(bgRaf){cancelAnimationFrame(bgRaf);bgRaf=0}if(rm.matches){drawBg(0,0);return}if(!document.hidden){bgLast=performance.now();bgRaf=requestAnimationFrame(bgLoop)}}
-function syncBeeMotion(){if(!beeSvg)return;if(rm.matches){beeSvg.setCurrentTime(0);beeSvg.pauseAnimations()}else{beeSvg.unpauseAnimations()}}
+function syncBeeMotion(){for(const g of[beeSvg,sharedSvg]){if(!g)continue;if(rm.matches){g.setCurrentTime(0);g.pauseAnimations()}else{g.unpauseAnimations()}}}
 function syncBeeVideo(){if(!beeVid)return;if(rm.matches){beeVid.removeAttribute('autoplay');beeVid.autoplay=false;beeVid.pause();if(beeVid.readyState>=1)beeVid.currentTime=0;return}if(document.hidden){beeVid.pause()}else{beeVid.play().catch(()=>{})}}
 function syncAllMotion(){syncBeeMotion();syncBg();syncBeeVideo()}
 function show(n){const p=sc[i];sc.forEach(s=>s.classList.remove('on','out'));
  if(p&&n!==i){p.classList.add('out');setTimeout(()=>p.classList.remove('out'),600)}
  const s=sc[n];void s.offsetWidth;s.classList.add('on');i=n;t=0;cnt.textContent=(n+1)+'/'+sc.length;
  document.body.classList.toggle('bee-active',s.classList.contains('bee-scene'));
+ if(n===1&&sharedSvg&&!rm.matches)sharedSvg.setCurrentTime(0);
  if(n===2&&beeSvg&&!rm.matches)beeSvg.setCurrentTime(0)}
 if(beeVid){beeVid.addEventListener('loadedmetadata',()=>{if(rm.matches){beeVid.pause();beeVid.currentTime=0}});beeVid.addEventListener('play',()=>{if(rm.matches||document.hidden)beeVid.pause()})}
 initBg();syncAllMotion();
