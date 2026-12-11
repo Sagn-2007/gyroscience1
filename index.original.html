@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Human Brain</title>
+<meta name="claude:search" content="An auto-playing animated explainer video about comparative animal cognition. It covers bumblebee intelligence, brain regions, comparative connectomics and shared principles of intelligence. Cinematic look in navy, slate grey, peach orange and coffee brown, with play, pause and scene controls.">
+<style>
+:root{--navy:#10203f;--navy2:#1b2f57;--slate:#6b7a90;--slate2:#a9b4c4;--skin:#f2a679;--skin2:#f7c6a3;--coffee:#6b4331;--coffee2:#3d251b;
+--bg:var(--navy);--fg:#f6ede6;--mut:var(--slate2);--card:rgba(107,122,144,.22);--acc:var(--skin);--acc2:var(--skin2);--line:var(--slate2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7e4d4;--fg:var(--navy);--mut:var(--coffee);--card:rgba(255,255,255,.55);--acc:var(--coffee);--acc2:#b4673a;--line:var(--slate)}}
+:root[data-theme="dark"]{--bg:var(--navy);--fg:#f6ede6;--mut:var(--slate2);--card:rgba(107,122,144,.22);--acc:var(--skin);--acc2:var(--skin2);--line:var(--slate2)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 18s ease-in-out infinite alternate;z-index:0}
+.b1{width:46vmax;height:46vmax;background:var(--navy2);left:-12vmax;top:-12vmax}
+.b2{width:34vmax;height:34vmax;background:var(--coffee);right:-10vmax;bottom:-8vmax;animation-duration:22s;opacity:.45}
+.b3{width:22vmax;height:22vmax;background:var(--skin);right:20vw;top:8vh;animation-duration:15s;opacity:.18}
+.b4{width:26vmax;height:26vmax;background:var(--slate);left:25vw;bottom:-14vmax;animation-duration:25s;opacity:.28}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2)}}
+#stage{position:relative;z-index:1;height:calc(100% - 64px);width:100%}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4vmin 7vw;text-align:center;visibility:hidden}
+.scene.on{visibility:visible;animation:sceneIn .9s cubic-bezier(.2,.8,.2,1)}
+.scene.out{visibility:visible;animation:sceneOut .6s ease-in forwards}
+@keyframes sceneIn{from{opacity:0;transform:scale(.96)}}
+@keyframes sceneOut{to{opacity:0;transform:scale(1.04) translateX(-3vw)}}
+.scene>*{opacity:0}
+.scene.on>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.on>*:nth-child(1){animation-delay:.2s}.scene.on>*:nth-child(2){animation-delay:.7s}.scene.on>*:nth-child(3){animation-delay:1.3s}.scene.on>*:nth-child(4){animation-delay:1.9s}.scene.on>*:nth-child(5){animation-delay:2.5s}
+@keyframes rise{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.tag{font:600 13px/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:1.4em;padding:8px 16px;border:1px solid var(--line);border-radius:99px}
+h1{font-size:clamp(36px,8.5vw,92px);margin:0 0 .3em;line-height:1.02}
+h1 em{font-style:normal;color:var(--acc);background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+h2{font-size:clamp(26px,5vw,54px);margin:0 0 .5em;color:var(--acc)}
+p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 0}
+.q{font-style:italic;color:var(--mut)}
+.grid{display:grid;gap:14px;width:100%;max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:.4em}
+.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(169,180,196,.3);border-radius:16px;padding:16px 18px;text-align:left;border-top:4px solid var(--acc);opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
+.card b{display:block;color:var(--acc);font-size:clamp(18px,2.4vw,24px);margin-bottom:.3em}
+.card span{font-size:clamp(14px,1.8vw,18px);color:var(--mut);line-height:1.4}
+.scene:not(.on) .card{animation:none}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(40deg) scale(.9)}to{opacity:1;transform:none}}
+.grid{animation:none!important;opacity:1!important}
+.stage-bee{position:relative;width:min(80vw,520px);height:150px;margin-bottom:.4em}
+.stage-bee svg{width:100%;height:100%;overflow:visible}
+.bee{font-size:56px;position:absolute;left:0;top:0;offset-path:path("M20 100 C120 0 200 140 300 60 S460 20 500 90");animation:follow 5s ease-in-out infinite alternate;offset-rotate:0deg}
+@keyframes follow{from{offset-distance:0%}to{offset-distance:100%}}
+.net{width:min(80vw,460px);height:150px;margin:.4em 0;overflow:visible}
+.net line{stroke:var(--line);stroke-width:2;stroke-dasharray:220;stroke-dashoffset:220;animation:d 1.6s forwards 1s}
+.net circle.n{fill:var(--acc);animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.net circle.s{fill:var(--acc2)}
+@keyframes d{to{stroke-dashoffset:0}}
+@keyframes pulse{50%{transform:scale(1.5)}}
+.glow{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0,transparent 70%);animation:breathe 3s ease-in-out infinite;margin-bottom:.4em;display:grid;place-items:center;font-size:64px}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.8}}
+#brand{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);opacity:.95}
+#bar{position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 4vw env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;background:var(--coffee2);color:#f6ede6;font-family:system-ui,sans-serif}
+#bar button{background:var(--skin);color:var(--coffee2);border:0;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
+#track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
+#cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
+</style>
+</head>
+<body>
+<div id="brand">thegyro.science</div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div id="stage">
+ <section class="scene">
+  <h1>Beyond the <em>Human Brain</em></h1>
+  <p class="q">Do very different animal brains share the same cognitive mechanisms, and could comparing them reveal universal principles of intelligence?</p>
+ </section>
+ <section class="scene">
+  <div class="tag">Working principle</div>
+  <div class="glow">🧠</div>
+  <h2>Shared computations?</h2>
+  <p>Core mechanisms for learning, memory and decision-making may exist across many species.</p>
+  <p class="q">Conserved through evolution, evolved separately, or both.</p>
+ </section>
+ <section class="scene">
+  <div class="tag">Bumblebee cognition</div>
+  <div class="stage-bee"><svg viewBox="0 0 520 150"><path d="M20 100 C120 0 200 140 300 60 S460 20 500 90" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/></svg><div class="bee">🐝</div></div>
+  <p>A 19 November 2026 Science commentary by Lars Chittka and Stanley Heinze: bumblebees solve unfamiliar tasks, learn socially and show emotion-like states.</p>
+  <p class="q">They moved a ball to reach artificial nectar, and learned multi-step tasks by watching skilled nestmates.</p>
+ </section>
+ <section class="scene">
+  <div class="tag">Inside a tiny brain</div>
+  <h2>Two key regions</h2>
+  <div class="grid">
+   <div class="card" style="--n:0"><b>Mushroom bodies</b><span>Associative memory: linking sensory cues to good or bad outcomes, and generalising across inputs.</span></div>
+   <div class="card" style="--n:1"><b>Central complex</b><span>Context-dependent action selection and spatial navigation, comparing orientation with a current goal.</span></div>
+  </div>
+ </section>
+ <section class="scene">
+  <div class="tag">Key implication</div>
+  <h2>Upgrade the old, not only invent the new</h2>
+  <svg class="net" viewBox="0 0 420 140"><g id="ln"><line x1="40" y1="70" x2="140" y2="25"/><line x1="40" y1="70" x2="140" y2="115"/><line x1="140" y1="25" x2="250" y2="70"/><line x1="140" y1="115" x2="250" y2="70"/><line x1="250" y1="70" x2="380" y2="40"/><line x1="250" y1="70" x2="380" y2="105"/></g>
+   <circle class="n" cx="40" cy="70" r="8"/><circle class="n" style="animation-delay:.3s" cx="140" cy="25" r="8"/><circle class="n" style="animation-delay:.6s" cx="140" cy="115" r="8"/><circle class="n" style="animation-delay:.9s" cx="250" cy="70" r="10"/><circle class="n" style="animation-delay:1.2s" cx="380" cy="40" r="8"/><circle class="n" style="animation-delay:1.5s" cx="380" cy="105" r="8"/>
+   <circle class="s" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="2s" path="M40 70 L140 25 L250 70 L380 40"/></circle>
+   <circle class="s" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="3s" path="M40 70 L140 115 L250 70 L380 105"/></circle></svg>
+  <p>Advanced cognition may emerge by expanding the capacity of existing circuits.</p>
+  <p class="q">Comparative connectomics, mapping connections across species, can test this.</p>
+ </section>
+ <section class="scene">
+  <div class="tag">Who to compare</div>
+  <h2>Five animal groups</h2>
+  <div class="grid">
+   <div class="card" style="--n:0"><b>🐝 Bumblebees</b><span>How can a compact nervous system support flexible behaviour?</span></div>
+   <div class="card" style="--n:1"><b>🐙 Octopuses</b><span>How is information processed across a highly distributed nervous system?</span></div>
+   <div class="card" style="--n:2"><b>🐦‍⬛ Crows</b><span>What neural strategies support planning and tool use?</span></div>
+   <div class="card" style="--n:3"><b>🐬 Dolphins</b><span>How do social environments shape the transmission of behaviour?</span></div>
+   <div class="card" style="--n:4"><b>🐘 Elephants</b><span>Which processes support long-term social memory?</span></div>
+  </div>
+ </section>
+ <section class="scene">
+  <div class="tag">Method</div>
+  <h2>Behaviour ≠ identical minds</h2>
+  <div class="grid">
+   <div class="card" style="--n:0"><b>Behavioural</b><span>Matched tasks that respect each species’ senses and ecology.</span></div>
+   <div class="card" style="--n:1"><b>Neural</b><span>Compare brain organisation and connectomes; make testable predictions.</span></div>
+   <div class="card" style="--n:2"><b>Computational</b><span>Model how different networks store information and select actions.</span></div>
+  </div>
+ </section>
+ <section class="scene">
+  <div class="tag">What could follow</div>
+  <h2>Future discoveries</h2>
+  <div class="grid">
+   <div class="card" style="--n:0"><b>Shared principles</b><span>Learning and memory without identical anatomy.</span></div>
+   <div class="card" style="--n:1"><b>Evolutionary pathways</b><span>Ancient, conserved mechanisms vs independent inventions.</span></div>
+   <div class="card" style="--n:2"><b>New models</b><span>A theory of intelligence not centred on humans.</span></div>
+   <div class="card" style="--n:3"><b>Bio-inspired AI</b><span>Efficient systems modelled on compact or distributed brains.</span></div>
+  </div>
+ </section>
+ <section class="scene">
+  <div class="tag">The takeaway</div>
+  <h1>Size isn’t <em>everything</em></h1>
+  <p>Intelligence is not captured by brain size alone.</p>
+  <p class="q">Connect what animals do with how their circuits compute, without assuming similar behaviour means identical minds.</p>
+ </section>
+</div>
+<div id="bar">
+ <button id="pp" aria-label="Play or pause">❚❚</button>
+ <button id="rs" aria-label="Replay">↺</button>
+ <div id="track"><div id="fill"></div></div>
+ <div id="cnt">1/9</div>
+</div>
+<script>
+const sc=[...document.querySelectorAll('.scene')],D=[7000,6500,8500,7500,8500,9000,7500,8000,8000];
+let i=0,t=0,playing=true,last=performance.now();
+const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp');
+const total=D.reduce((a,b)=>a+b,0);
+function show(n){const p=sc[i];sc.forEach(s=>s.classList.remove('on','out'));
+ if(p&&n!==i){p.classList.add('out');setTimeout(()=>p.classList.remove('out'),600)}
+ const s=sc[n];void s.offsetWidth;s.classList.add('on');i=n;t=0;cnt.textContent=(n+1)+'/'+sc.length}
+function tick(now){const dt=Math.min(now-last,100);last=now;
+ if(playing){t+=dt;if(t>=D[i]){if(i<sc.length-1)show(i+1);else{playing=false;pp.textContent='▶';t=D[i]}}}
+ fill.style.width=((D.slice(0,i).reduce((a,b)=>a+b,0)+t)/total*100)+'%';
+ requestAnimationFrame(tick)}
+pp.onclick=()=>{playing=!playing;pp.textContent=playing?'❚❚':'▶'};
+document.getElementById('rs').onclick=()=>{show(0);playing=true;pp.textContent='❚❚'};
+document.getElementById('track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*total,a=0;for(let k=0;k<D.length;k++){if(x<a+D[k]){show(k);return}a+=D[k]}};
+show(0);requestAnimationFrame(tick);
+</script>
+</body>
+</html>
