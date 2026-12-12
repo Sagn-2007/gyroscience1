@@ -95,10 +95,17 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 .scene:not(.on) .reg-lbl{transition:none;opacity:0}
 .net{width:min(80vw,460px);height:150px;margin:.4em 0;overflow:visible}
 .net line{stroke:var(--line);stroke-width:2;stroke-dasharray:220;stroke-dashoffset:220;animation:d 1.6s forwards 1s}
+.net .net-new-ln line{stroke:var(--line);stroke-width:2;opacity:.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:none}
+.scene.on .net .net-new-ln line{animation:d var(--dur,.6s) ease forwards var(--d,2.2s)}
+.scene:not(.on) .net .net-new-ln line{animation:none;stroke-dashoffset:100}
 .net circle.n{fill:var(--acc);animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.net circle.n-new{fill:var(--acc2);opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center}
+.scene.on .net circle.n-new{animation:netNodeIn .45s cubic-bezier(.2,1.2,.3,1) forwards var(--d,2.75s)}
+.scene:not(.on) .net circle.n-new{animation:none;opacity:0;transform:scale(.2)}
 .net circle.s{fill:var(--acc2)}
 @keyframes d{to{stroke-dashoffset:0}}
 @keyframes pulse{50%{transform:scale(1.5)}}
+@keyframes netNodeIn{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 .shared{width:min(86vw,440px);height:clamp(130px,22vh,200px);margin:0 auto .4em;display:block;overflow:visible}
 .shared line{stroke:var(--line);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120}
 .scene.on .shared line{animation:drawNet 1.2s ease forwards .6s}
@@ -183,7 +190,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.tree-bg .tr-tips{opacity:1}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.tree-bg .tr-tips{opacity:1;transform:none}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -326,8 +333,10 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
  <section class="scene">
   <div class="tag">Key implication</div>
   <h2>Upgrade the old, not only invent the new</h2>
-  <svg class="net" viewBox="0 0 420 140"><g id="ln"><line x1="40" y1="70" x2="140" y2="25"/><line x1="40" y1="70" x2="140" y2="115"/><line x1="140" y1="25" x2="250" y2="70"/><line x1="140" y1="115" x2="250" y2="70"/><line x1="250" y1="70" x2="380" y2="40"/><line x1="250" y1="70" x2="380" y2="105"/></g>
+  <svg id="net-svg" class="net" viewBox="0 0 420 140"><g id="ln"><line x1="40" y1="70" x2="140" y2="25"/><line x1="40" y1="70" x2="140" y2="115"/><line x1="140" y1="25" x2="250" y2="70"/><line x1="140" y1="115" x2="250" y2="70"/><line x1="250" y1="70" x2="380" y2="40"/><line x1="250" y1="70" x2="380" y2="105"/></g>
+   <g class="net-new-ln"><line style="--d:2.2s;--dur:.6s" x1="140" y1="25" x2="165" y2="70"/><line style="--d:2.2s;--dur:.6s" x1="140" y1="115" x2="165" y2="70"/><line style="--d:2.65s;--dur:.55s" x1="250" y1="70" x2="255" y2="30"/><line style="--d:2.95s;--dur:.55s" x1="250" y1="70" x2="255" y2="110"/><line style="--d:3.3s;--dur:.7s" x1="250" y1="70" x2="340" y2="72"/></g>
    <circle class="n" cx="40" cy="70" r="8"/><circle class="n" style="animation-delay:.3s" cx="140" cy="25" r="8"/><circle class="n" style="animation-delay:.6s" cx="140" cy="115" r="8"/><circle class="n" style="animation-delay:.9s" cx="250" cy="70" r="10"/><circle class="n" style="animation-delay:1.2s" cx="380" cy="40" r="8"/><circle class="n" style="animation-delay:1.5s" cx="380" cy="105" r="8"/>
+   <circle class="n-new" style="--d:2.75s" cx="165" cy="70" r="7"/><circle class="n-new" style="--d:3.15s" cx="255" cy="30" r="7"/><circle class="n-new" style="--d:3.45s" cx="255" cy="110" r="7"/><circle class="n-new" style="--d:3.95s" cx="340" cy="72" r="7"/>
    <circle class="s" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="2s" path="M40 70 L140 25 L250 70 L380 40"/></circle>
    <circle class="s" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="3s" path="M40 70 L140 115 L250 70 L380 105"/></circle></svg>
   <p>Advanced cognition may emerge by expanding the capacity of existing circuits.</p>
@@ -406,7 +415,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 <script>
 const sc=[...document.querySelectorAll('.scene')],D=[7000,6500,8500,7500,8500,9000,7500,8000,8000];
 let i=0,t=0,playing=true,last=performance.now();
-const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),sharedSvg=document.getElementById('shared-svg'),beeSvg=document.getElementById('bee-svg'),regionsSvg=document.getElementById('regions-svg'),beeVid=document.querySelector('.bee-vid'),bg=document.getElementById('bg'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+const fill=document.getElementById('fill'),cnt=document.getElementById('cnt'),pp=document.getElementById('pp'),sharedSvg=document.getElementById('shared-svg'),beeSvg=document.getElementById('bee-svg'),regionsSvg=document.getElementById('regions-svg'),netSvg=document.getElementById('net-svg'),beeVid=document.querySelector('.bee-vid'),bg=document.getElementById('bg'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 const total=D.reduce((a,b)=>a+b,0);
 const ctx=bg.getContext('2d');
 let W=0,H=0,bgRaf=0,bgLast=performance.now(),cAcc='#f2a679',cAcc2='#f7c6a3',cLine='#a9b4c4',cGlow='247,198,163';
@@ -512,7 +521,7 @@ function drawBg(dt,sec){
 }
 function bgLoop(now){if(document.hidden||rm.matches){bgRaf=0;return}const dt=Math.min((now-bgLast)/1000,.1);bgLast=now;drawBg(dt,now/1000);bgRaf=requestAnimationFrame(bgLoop)}
 function syncBg(){if(bgRaf){cancelAnimationFrame(bgRaf);bgRaf=0}if(rm.matches){drawBg(0,0);return}if(!document.hidden){bgLast=performance.now();bgRaf=requestAnimationFrame(bgLoop)}}
-function syncBeeMotion(){for(const g of[beeSvg,sharedSvg,regionsSvg]){if(!g)continue;if(rm.matches){g.setCurrentTime(0);g.pauseAnimations()}else{g.unpauseAnimations()}}}
+function syncBeeMotion(){for(const g of[beeSvg,sharedSvg,regionsSvg,netSvg]){if(!g)continue;if(rm.matches){g.setCurrentTime(0);g.pauseAnimations()}else{g.unpauseAnimations()}}}
 function syncBeeVideo(){if(!beeVid)return;if(rm.matches){beeVid.removeAttribute('autoplay');beeVid.autoplay=false;beeVid.pause();if(beeVid.readyState>=1)beeVid.currentTime=0;return}if(document.hidden){beeVid.pause()}else{beeVid.play().catch(()=>{})}}
 function syncAllMotion(){syncBeeMotion();syncBg();syncBeeVideo()}
 function show(n){const p=sc[i];sc.forEach(s=>s.classList.remove('on','out'));
@@ -521,7 +530,8 @@ function show(n){const p=sc[i];sc.forEach(s=>s.classList.remove('on','out'));
  document.body.classList.toggle('bee-active',s.classList.contains('bee-scene'));
  if(n===1&&sharedSvg&&!rm.matches)sharedSvg.setCurrentTime(0);
  if(n===2&&beeSvg&&!rm.matches)beeSvg.setCurrentTime(0);
- if(n===3&&regionsSvg&&!rm.matches){regionsSvg.setCurrentTime(0);regionsSvg.querySelectorAll('animateMotion,animate').forEach(a=>a.beginElementAt(2))}}
+ if(n===3&&regionsSvg&&!rm.matches){regionsSvg.setCurrentTime(0);regionsSvg.querySelectorAll('animateMotion,animate').forEach(a=>a.beginElementAt(2))}
+ if(n===4&&netSvg&&!rm.matches)netSvg.setCurrentTime(0)}
 if(beeVid){beeVid.addEventListener('loadedmetadata',()=>{if(rm.matches){beeVid.pause();beeVid.currentTime=0}});beeVid.addEventListener('play',()=>{if(rm.matches||document.hidden)beeVid.pause()})}
 initBg();syncAllMotion();
 if(rm.addEventListener)rm.addEventListener('change',syncAllMotion);
