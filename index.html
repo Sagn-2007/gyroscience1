@@ -112,13 +112,28 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @media (prefers-reduced-motion:no-preference){.scene.on .shared-hub{animation:hubPulse 2.8s ease-in-out infinite 1.4s}.scene.on .shared-core{animation:corePulse .65s ease-out 3.55s 1 forwards}}
 @keyframes hubPulse{0%,62%,100%{transform:scale(1);opacity:.3}78%{transform:scale(1.55);opacity:.95}}
 @keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
+.card b.ico-lbl{display:flex;align-items:center;gap:8px}
+.ico{width:28px;height:28px;flex:0 0 28px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico-arm-a,.ico-arm-b{transform-box:fill-box;transform-origin:top center}
+.ico-crow-head{transform-box:fill-box;transform-origin:25% 75%}
+.ico-sonar{transform-box:fill-box;transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+ .scene.on .ico-arm-a{animation:armWave 3.2s ease-in-out infinite}
+ .scene.on .ico-arm-b{animation:armWave 3.2s ease-in-out infinite -1.6s}
+ .scene.on .ico-crow-head{animation:crowTilt 3.4s ease-in-out infinite}
+ .scene.on .ico-sonar.s1{animation:sonarPing 2.2s ease-out infinite}
+ .scene.on .ico-sonar.s2{animation:sonarPing 2.2s ease-out infinite .55s}
+}
+@keyframes armWave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes crowTilt{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-9deg)}70%{transform:rotate(8deg)}}
+@keyframes sonarPing{0%{opacity:0;transform:scale(.8)}35%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
 #brand{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);opacity:.95}
 #bar{position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 4vw env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;background:var(--coffee2);color:#f6ede6;font-family:system-ui,sans-serif}
 #bar button{background:var(--skin);color:var(--coffee2);border:0;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap{opacity:1}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.ico-arm-a,.ico-arm-b,.ico-crow-head,.ico-sonar{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.ico-sonar{opacity:1}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -272,11 +287,11 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
   <div class="tag">Who to compare</div>
   <h2>Five animal groups</h2>
   <div class="grid">
-   <div class="card" style="--n:0"><b>🐝 Bumblebees</b><span>How can a compact nervous system support flexible behaviour?</span></div>
-   <div class="card" style="--n:1"><b>🐙 Octopuses</b><span>How is information processed across a highly distributed nervous system?</span></div>
-   <div class="card" style="--n:2"><b>🐦‍⬛ Crows</b><span>What neural strategies support planning and tool use?</span></div>
-   <div class="card" style="--n:3"><b>🐬 Dolphins</b><span>How do social environments shape the transmission of behaviour?</span></div>
-   <div class="card" style="--n:4"><b>🐘 Elephants</b><span>Which processes support long-term social memory?</span></div>
+   <div class="card" style="--n:0"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="16" rx="5.5" ry="7"/><path d="M9.2 14.5 H18.8 M9.5 18.2 H18.5 M13 11 C9 5 4 7 6 12 C7.5 14 11 13 13 11 Z M15 11 C19 5 24 7 22 12 C20.5 14 17 13 15 11 Z M12.5 5.4 L10.5 3 M15.5 5.4 L17.5 3"/><circle cx="14" cy="7.5" r="2.5"/></svg>Bumblebees</b><span>How can a compact nervous system support flexible behaviour?</span></div>
+   <div class="card" style="--n:1"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 13 C9.5 6.5 18.5 6.5 18.5 13 C18.5 15.5 17 16.5 17 16.5 H11 C11 16.5 9.5 15.5 9.5 13 Z M12 12.5 V13 M16 12.5 V13"/><path class="ico-arm-a" d="M11 16.5 Q8 20 6 22.5 M13 16.5 Q12 21 10.5 24"/><path class="ico-arm-b" d="M15 16.5 Q16 21 17.5 24 M17 16.5 Q20 20 22 22.5"/></svg>Octopuses</b><span>How is information processed across a highly distributed nervous system?</span></div>
+   <div class="card" style="--n:2"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M6.5 22 L11 16 C12 13 15 12 17 13.5 L15 20 L6.5 22 Z M13 20.5 V24 M16 20 V24"/><g class="ico-crow-head"><path d="M14.5 13.5 C14.5 9.5 18.5 8.5 20.5 11 L24.5 12 L20.5 13.5 C20 15 18 15.5 16 14.5 M18 11.2 H18.6"/></g></svg>Crows</b><span>What neural strategies support planning and tool use?</span></div>
+   <div class="card" style="--n:3"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 19 C7 13 12 9 18 10 C20.5 10.5 21.5 12 23 12.5 C20.8 14 19 14.5 17 15 C14.5 16.5 11.5 19 8.5 21.5 L6 23 L7.5 20 L4 19 Z M12.5 10.2 L14 6.5 L16 9.8"/><path class="ico-sonar s1" d="M23.5 9.5 A3.5 3.5 0 0 1 23.5 15.5"/><path class="ico-sonar s2" d="M25.5 7.5 A6 6 0 0 1 25.5 17.5"/></svg>Dolphins</b><span>How do social environments shape the transmission of behaviour?</span></div>
+   <div class="card" style="--n:4"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 C5 11 9 8 15 8 C19.5 8 22 11 22 15 V19.5 C22 21 23.5 21.5 24.5 20.5 M13 10.5 C10 10.5 9.5 15.5 12.5 16.5 C15 17.2 16 14 15.5 11.5 M7.5 17.5 V23 H10.5 V18.5 M14.5 18.5 V23 H17.5 V18.5 M5 17 L3.5 20 M18.5 12 H19.1"/></svg>Elephants</b><span>Which processes support long-term social memory?</span></div>
   </div>
  </section>
  <section class="scene">
