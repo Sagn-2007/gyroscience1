@@ -47,7 +47,20 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
 #bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;transition:opacity .8s}
 #bg-ov{position:fixed;inset:0;background:rgba(10,16,28,.35);pointer-events:none;z-index:0}
 body.bee-active #bg{opacity:0;transition:opacity .8s}
-.scene>*:not(.stage-bee):not(.bee-vid):not(.bee-ov):not(.tree-bg){position:relative;z-index:1}
+.scene>*:not(.stage-bee):not(.bee-vid):not(.bee-ov):not(.tree-bg):not(.title-bg){position:relative;z-index:1}
+.scene>.title-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;opacity:1;animation:none}
+@media (min-width:700px){.scene>.title-txt{align-self:flex-start;align-items:flex-start;text-align:left;max-width:calc(100% - 40vmin - 4vw)}}
+.title-txt>*{opacity:0}
+.scene.on .title-txt>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.scene.on .title-txt>*:nth-child(1){animation-delay:.2s}
+.scene.on .title-txt>*:nth-child(2){animation-delay:.7s}
+.scene>.title-bg{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:40vmin;height:auto;pointer-events:none;z-index:0;opacity:1;animation:none;overflow:visible}
+.title-bg path{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.45;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1050;stroke-dashoffset:1050}
+.title-bg .title-halo{stroke-width:8;opacity:.1;stroke-linecap:round}
+.scene:not(.on) .title-bg path{animation:none;stroke-dashoffset:1050}
+.title-dot{fill:var(--acc);opacity:.22}
+.scene:not(.on) .title-dot{animation:none;opacity:.22}
+@keyframes foldPulse{0%,55%,100%{opacity:.22}22%{opacity:.8}}
 .bee-scene{--fg:#f6ede6;--mut:var(--slate2);--acc:var(--skin);--acc2:var(--skin2);--line:var(--slate2);color:var(--fg)}
 .bee-scene>.bee-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:var(--navy);pointer-events:none}
 .bee-scene>.bee-ov{position:absolute;inset:0;background:linear-gradient(rgba(16,32,63,.55),rgba(16,32,63,.75));z-index:1;pointer-events:none}
@@ -119,14 +132,28 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @media (prefers-reduced-motion:no-preference){.scene.on .shared-hub{animation:hubPulse 2.8s ease-in-out infinite 1.4s}.scene.on .shared-core{animation:corePulse .65s ease-out 3.55s 1 forwards}}
 @keyframes hubPulse{0%,62%,100%{transform:scale(1);opacity:.3}78%{transform:scale(1.55);opacity:.95}}
 @keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
-.five-scene .cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:1040px;margin-top:.4em;animation:none!important;opacity:1!important}
+.five-scene .cols,.method-scene .cols{position:relative;z-index:2;display:grid;width:100%;margin-top:.4em;animation:none!important;opacity:1!important}
+.five-scene .cols{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px}
+.method-scene .cols{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
 .col{position:relative;padding:0 16px;text-align:left;opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
 .scene:not(.on) .col{animation:none}
 .col+.col::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--line);opacity:.3;pointer-events:none}
 .col-stage{position:relative;height:78px;width:100%}
 .col-ground{height:1px;background:var(--line);opacity:.3;margin:0 -16px 12px;pointer-events:none}
+.method-scene .col-ground{margin:.45em -16px .7em}
 .col b{display:block;color:var(--acc);font-size:clamp(16px,2vw,21px);margin-bottom:.3em}
+.method-scene .col b{margin-bottom:0}
 .col span{display:block;font-size:clamp(13px,1.45vw,16px);color:var(--mut);line-height:1.4}
+.lens-ico{display:block;width:36px;height:36px;margin-bottom:10px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.lens-ico *{vector-effect:non-scaling-stroke}
+.method-conv{width:calc(min(100%,660px)*2/3);height:auto;margin:.25em auto 0;display:block;overflow:visible}
+.scene.on>.method-conv{animation:regFade .4s ease forwards 1.4s}
+.scene:not(.on)>.method-conv{animation:none;opacity:0}
+.method-conv line{stroke:var(--line);stroke-width:1.4;opacity:.4;stroke-linecap:round;stroke-dasharray:225;stroke-dashoffset:225}
+.scene:not(.on) .method-conv line{animation:none;stroke-dashoffset:225}
+.method-node{fill:var(--acc2);opacity:0}
+.method-lbl{fill:var(--mut);font:13px/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:0}
+.scene:not(.on) .method-node,.scene:not(.on) .method-lbl{animation:none;opacity:0}
 .walker{--w:68px;position:absolute;bottom:-10px;left:0;width:var(--w);height:var(--w);stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:visible}
 .walker *{vector-effect:non-scaling-stroke}
 .w-wing{transform-box:fill-box;transform-origin:center bottom}
@@ -149,15 +176,23 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 .five-scene:not(.on) .tree-bg .tr-tips{animation:none;opacity:0}
 @keyframes drawTree{to{stroke-dashoffset:0}}
 @media (max-width:699px){
- .five-scene{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:24px}
- .five-scene .cols{grid-template-columns:1fr;gap:18px}
+ .scene>.title-bg{top:auto;right:2vw;bottom:calc(env(safe-area-inset-bottom,0px) - 24px);transform:none;width:50vmin;opacity:.2}
+ .five-scene,.method-scene{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:24px}
+ .five-scene .cols,.method-scene .cols{grid-template-columns:1fr;gap:18px}
  .col{padding:0 4px}
- .col+.col::before,.tree-bg{display:none}
+ .col+.col::before,.tree-bg,.method-conv{display:none}
  .col-stage{height:70px}
  .col-ground{margin:0 0 10px}
+ .method-scene .col-ground{margin:.45em 0 .7em}
  .walker{--w:64px;bottom:-9px}
 }
 @media (prefers-reduced-motion:no-preference){
+ .scene.on .title-bg path{animation:d 2.5s ease forwards}
+ .scene.on .title-dot{animation:foldPulse 3s ease-in-out infinite;animation-delay:calc(2.2s + var(--d)*.4s)}
+ .method-scene.on .method-conv line:nth-child(1){animation:d .5s ease forwards 1.6s}
+ .method-scene.on .method-conv line:nth-child(2){animation:d .45s ease forwards 1.95s}
+ .method-scene.on .method-conv line:nth-child(3){animation:d .5s ease forwards 2.3s}
+ .method-scene.on .method-node,.method-scene.on .method-lbl{animation:regFade .5s ease forwards 2.8s}
  .five-scene.on .tree-bg .tr-1{animation:drawTree .55s ease forwards .45s}
  .five-scene.on .tree-bg .tr-2{animation:drawTree .65s ease forwards .9s}
  .five-scene.on .tree-bg .tr-3{animation:drawTree .7s ease forwards 1.35s}
@@ -202,7 +237,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.tree-bg .tr-tips{opacity:1;transform:none}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}.scene.on>.size-viz{animation:none!important;opacity:1}.size-ring{transition:none!important;r:34px}.size-lbl{transition:none!important;opacity:.4}.size-edges line{transition:none!important;stroke:var(--acc2);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.title-dot,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.method-conv line,.title-bg path,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.method-node,.method-lbl,.tree-bg .tr-tips{opacity:1;transform:none}.title-dot{opacity:.35}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}.scene.on>.size-viz,.scene.on>.method-conv{animation:none!important;opacity:1}.size-ring{transition:none!important;r:34px}.size-lbl{transition:none!important;opacity:.4}.size-edges line{transition:none!important;stroke:var(--acc2);opacity:1}}
 </style>
 </head>
 <body>
@@ -212,8 +247,24 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 <div id="stage">
  <section class="scene">
-  <h1>Beyond the <em>Human Brain</em></h1>
-  <p class="q">Do very different animal brains share the same cognitive mechanisms, and could comparing them reveal universal principles of intelligence?</p>
+  <svg class="title-bg" viewBox="0 0 400 300" aria-hidden="true">
+   <path class="title-halo" d="M76 176 C48 168 42 132 56 102 C70 70 108 42 162 34 C222 24 292 38 332 76 C362 104 366 150 342 178 C352 198 338 228 308 232 C282 234 264 222 250 206 C238 214 234 234 230 252 C226 262 216 262 212 252 C206 232 198 214 182 204 C156 206 126 202 106 192 C88 184 82 180 76 176 Z"/>
+   <path d="M76 176 C48 168 42 132 56 102 C70 70 108 42 162 34 C222 24 292 38 332 76 C362 104 366 150 342 178 C352 198 338 228 308 232 C282 234 264 222 250 206 C238 214 234 234 230 252 C226 262 216 262 212 252 C206 232 198 214 182 204 C156 206 126 202 106 192 C88 184 82 180 76 176 Z"/>
+   <path d="M68 128 C66 94 94 64 128 66 C144 68 140 90 126 102 C112 114 146 122 134 134 C122 146 92 146 76 156"/>
+   <path d="M152 46 C188 42 204 72 182 104 C168 124 198 134 218 112 C236 92 246 66 258 50"/>
+   <path d="M208 46 C236 44 268 56 268 82 C268 98 262 106 254 114"/>
+   <path d="M106 172 C144 156 184 148 222 136 C250 126 270 144 282 134 C300 120 296 96 312 80 C324 68 338 82 340 104"/>
+   <path d="M122 190 C154 186 184 184 206 172 C226 162 244 166 266 164"/>
+   <path d="M256 192 C282 186 314 190 336 182"/>
+   <path d="M262 210 C288 206 316 212 332 200"/>
+   <circle class="title-dot" style="--d:0" cx="126" cy="102" r="3.2"/><circle class="title-dot" style="--d:1" cx="182" cy="104" r="3.2"/><circle class="title-dot" style="--d:2" cx="134" cy="134" r="3.2"/>
+   <circle class="title-dot" style="--d:3" cx="106" cy="172" r="3.2"/><circle class="title-dot" style="--d:4" cx="222" cy="136" r="3.2"/><circle class="title-dot" style="--d:5" cx="254" cy="114" r="3.2"/>
+   <circle class="title-dot" style="--d:6" cx="312" cy="80" r="3.2"/><circle class="title-dot" style="--d:7" cx="282" cy="134" r="3.2"/><circle class="title-dot" style="--d:8" cx="256" cy="192" r="3.2"/>
+  </svg>
+  <div class="title-txt">
+   <h1>Beyond the <em>Human Brain</em></h1>
+   <p class="q">Do very different animal brains share the same cognitive mechanisms, and could comparing them reveal universal principles of intelligence?</p>
+  </div>
  </section>
  <section class="scene">
   <div class="tag">Working principle</div>
@@ -392,14 +443,19 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
    <circle class="tr-root" cx="500" cy="222" r="4"/>
   </svg>
  </section>
- <section class="scene">
+ <section class="scene method-scene">
   <div class="tag">Method</div>
   <h2>Behaviour ≠ identical minds</h2>
-  <div class="grid">
-   <div class="card" style="--n:0"><b>Behavioural</b><span>Matched tasks that respect each species’ senses and ecology.</span></div>
-   <div class="card" style="--n:1"><b>Neural</b><span>Compare brain organisation and connectomes; make testable predictions.</span></div>
-   <div class="card" style="--n:2"><b>Computational</b><span>Model how different networks store information and select actions.</span></div>
+  <div class="cols">
+   <div class="col" style="--n:0"><svg class="lens-ico" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13 Q18 4 32 13 Q18 22 4 13 Z"/><circle cx="18" cy="13" r="4"/><circle cx="18" cy="13" r="1.2"/><path d="M5 29 H10 L13 24 L16.5 33 L20 23.5 L23.5 31 L26 28 H31"/></svg><b>Behavioural</b><div class="col-ground"></div><span>Matched tasks that respect each species’ senses and ecology.</span></div>
+   <div class="col" style="--n:1"><svg class="lens-ico" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19" r="4.2"/><path d="M18 14.8 V7 M18 10.5 L12.5 5.5 M18 10.5 L23.5 5.5 M14.2 17 L7.5 12 M10.5 14.5 L6 17.5 M21.8 17 L28.5 12 M25.5 14.5 L30 17.5 M18 23.2 V31 M18 30.5 L13.5 34 M18 30.5 L22.5 34"/></svg><b>Neural</b><div class="col-ground"></div><span>Compare brain organisation and connectomes; make testable predictions.</span></div>
+   <div class="col" style="--n:2"><svg class="lens-ico" viewBox="0 0 36 36" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><circle cx="18" cy="8" r="2.6"/><circle cx="28" cy="8" r="2.6"/><circle cx="8" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/><circle cx="28" cy="18" r="2.6"/><circle cx="8" cy="28" r="2.6"/><circle cx="18" cy="28" r="2.6"/><circle cx="28" cy="28" r="2.6"/><path d="M10.6 8 H15.4 M20.6 8 H25.4 M10.6 18 H15.4 M20.6 18 H25.4 M10.6 28 H15.4 M20.6 28 H25.4 M8 10.6 V15.4 M8 20.6 V25.4 M18 10.6 V15.4 M18 20.6 V25.4 M28 10.6 V15.4 M28 20.6 V25.4 M9.9 9.9 L16.1 16.1 M26.1 9.9 L19.9 16.1 M9.9 26.1 L16.1 19.9 M26.1 26.1 L19.9 19.9"/></svg><b>Computational</b><div class="col-ground"></div><span>Model how different networks store information and select actions.</span></div>
   </div>
+  <svg class="method-conv" viewBox="0 0 420 90" aria-hidden="true">
+   <line x1="0" y1="4" x2="210" y2="60"/><line x1="210" y1="4" x2="210" y2="60"/><line x1="420" y1="4" x2="210" y2="60"/>
+   <circle class="method-node" cx="210" cy="60" r="5"/>
+   <text class="method-lbl" x="210" y="82" text-anchor="middle">same question?</text>
+  </svg>
  </section>
  <section class="scene">
   <div class="tag">What could follow</div>
