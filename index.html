@@ -134,8 +134,8 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
 .five-scene .cols,.method-scene .cols,.future-scene .cols{position:relative;z-index:2;display:grid;width:100%;margin-top:.4em;animation:none!important;opacity:1!important}
 .five-scene .cols{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px}
-.method-scene .cols{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
-.future-scene .cols{grid-template-columns:repeat(4,minmax(0,1fr));max-width:960px}
+.method-scene .cols{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px}
+.future-scene .cols{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px}
 .col{position:relative;padding:0 16px;text-align:left;opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
 .scene:not(.on) .col{animation:none}
 .col+.col::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--line);opacity:.3;pointer-events:none}
@@ -143,17 +143,19 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 .col-ground{height:1px;background:var(--line);opacity:.3;margin:0 -16px 12px;pointer-events:none}
 .method-scene .col-ground{margin:.45em -16px .7em}
 .col b{display:block;color:var(--acc);font-size:clamp(16px,2vw,21px);margin-bottom:.3em}
+.method-scene .col b,.future-scene .col b{font-size:clamp(22px,2.8vw,30px);min-height:2.4em}
 .method-scene .col b{margin-bottom:0}
 .col span{display:block;font-size:clamp(13px,1.45vw,16px);color:var(--mut);line-height:1.4}
-.lens-ico{display:block;width:36px;height:36px;margin-bottom:10px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.method-scene .col span,.future-scene .col span{font-size:clamp(16px,2.1vw,21px);line-height:1.5}
+.lens-ico{display:block;width:56px;height:56px;margin-bottom:10px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .lens-ico *{vector-effect:non-scaling-stroke}
-.fut-ico{display:block;width:44px;height:44px;margin-bottom:12px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.fut-ico{display:block;width:56px;height:56px;margin-bottom:12px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .fut-ico *{vector-effect:non-scaling-stroke}
 .ev-mask-p{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:28;stroke-dashoffset:28}
 .scene:not(.on) .ev-mask-p{animation:none;stroke-dashoffset:28}
 .nm-orb{transform-box:view-box;transform-origin:22px 22px}
 .ai-n{transform-box:fill-box;transform-origin:center}
-.method-conv{width:calc(min(100%,660px)*2/3);height:auto;margin:.25em auto 0;display:block;overflow:visible}
+.method-conv{width:calc(min(100%,1100px)*2/3);height:auto;margin:.25em auto 0;display:block;overflow:visible}
 .scene.on>.method-conv{animation:regFade .4s ease forwards 1.4s}
 .scene:not(.on)>.method-conv{animation:none;opacity:0}
 .method-conv line{stroke:var(--line);stroke-width:1.4;opacity:.4;stroke-linecap:round;stroke-dasharray:225;stroke-dashoffset:225}
@@ -191,6 +193,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
  .col-stage{height:70px}
  .col-ground{margin:0 0 10px}
  .method-scene .col-ground{margin:.45em 0 .7em}
+ .method-scene .col span,.future-scene .col span{font-size:clamp(15px,4.2vw,18px)}
  .walker{--w:64px;bottom:-9px}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -236,13 +239,13 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @keyframes fpLeft{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(2px)}}
 @keyframes fpRight{0%,100%{transform:translateX(1.5px)}50%{transform:translateX(-2px)}}
 @keyframes nodePulse{0%,55%,100%{transform:scale(1);opacity:.65}22%{transform:scale(1.45);opacity:1}}
-.size-viz{width:min(86vw,420px);height:clamp(135px,24vh,215px);margin:.15em auto .35em;display:block;overflow:visible}
+.size-viz{width:min(90vw,840px);height:clamp(240px,46vh,400px);margin:.15em auto .35em;display:block;overflow:visible}
 .scene.on>.size-viz{animation:regFade .5s ease forwards .2s}
 .size-ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:6 5;opacity:.2;r:90px;transition:r 2.5s cubic-bezier(.4,0,.2,1) .8s}
 .scene.on .size-ring{r:34px}
 .scene:not(.on) .size-ring{transition:none;r:90px}
-.size-lbl{fill:var(--mut);font:13px/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:1;transition:opacity .6s ease 3.3s}
-.scene.on .size-lbl{opacity:.4}
+.size-lbl{fill:var(--mut);font:15px/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:1;transition:opacity .6s ease 3.3s}
+.scene.on .size-lbl{opacity:.7}
 .scene:not(.on) .size-lbl{transition:none;opacity:1}
 .size-edges line{stroke:var(--line);stroke-width:1.15;stroke-linecap:round;opacity:.5;transition:stroke 2.2s ease 1.3s,opacity 2.2s ease 1.3s}
 .scene.on .size-edges line{stroke:var(--acc2);opacity:1}
