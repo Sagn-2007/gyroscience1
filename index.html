@@ -132,9 +132,10 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @media (prefers-reduced-motion:no-preference){.scene.on .shared-hub{animation:hubPulse 2.8s ease-in-out infinite 1.4s}.scene.on .shared-core{animation:corePulse .65s ease-out 3.55s 1 forwards}}
 @keyframes hubPulse{0%,62%,100%{transform:scale(1);opacity:.3}78%{transform:scale(1.55);opacity:.95}}
 @keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
-.five-scene .cols,.method-scene .cols{position:relative;z-index:2;display:grid;width:100%;margin-top:.4em;animation:none!important;opacity:1!important}
+.five-scene .cols,.method-scene .cols,.future-scene .cols{position:relative;z-index:2;display:grid;width:100%;margin-top:.4em;animation:none!important;opacity:1!important}
 .five-scene .cols{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px}
 .method-scene .cols{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
+.future-scene .cols{grid-template-columns:repeat(4,minmax(0,1fr));max-width:960px}
 .col{position:relative;padding:0 16px;text-align:left;opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
 .scene:not(.on) .col{animation:none}
 .col+.col::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--line);opacity:.3;pointer-events:none}
@@ -146,6 +147,12 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 .col span{display:block;font-size:clamp(13px,1.45vw,16px);color:var(--mut);line-height:1.4}
 .lens-ico{display:block;width:36px;height:36px;margin-bottom:10px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .lens-ico *{vector-effect:non-scaling-stroke}
+.fut-ico{display:block;width:44px;height:44px;margin-bottom:12px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.fut-ico *{vector-effect:non-scaling-stroke}
+.ev-mask-p{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:28;stroke-dashoffset:28}
+.scene:not(.on) .ev-mask-p{animation:none;stroke-dashoffset:28}
+.nm-orb{transform-box:view-box;transform-origin:22px 22px}
+.ai-n{transform-box:fill-box;transform-origin:center}
 .method-conv{width:calc(min(100%,660px)*2/3);height:auto;margin:.25em auto 0;display:block;overflow:visible}
 .scene.on>.method-conv{animation:regFade .4s ease forwards 1.4s}
 .scene:not(.on)>.method-conv{animation:none;opacity:0}
@@ -177,8 +184,8 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @keyframes drawTree{to{stroke-dashoffset:0}}
 @media (max-width:699px){
  .scene>.title-bg{top:auto;right:2vw;bottom:calc(env(safe-area-inset-bottom,0px) - 24px);transform:none;width:50vmin;opacity:.2}
- .five-scene,.method-scene{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:24px}
- .five-scene .cols,.method-scene .cols{grid-template-columns:1fr;gap:18px}
+ .five-scene,.method-scene,.future-scene{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:24px}
+ .five-scene .cols,.method-scene .cols,.future-scene .cols{grid-template-columns:1fr;gap:18px}
  .col{padding:0 4px}
  .col+.col::before,.tree-bg,.method-conv{display:none}
  .col-stage{height:70px}
@@ -187,6 +194,13 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
  .walker{--w:64px;bottom:-9px}
 }
 @media (prefers-reduced-motion:no-preference){
+ .future-scene.on .fp-l{animation:fpLeft 4.2s ease-in-out infinite}
+ .future-scene.on .fp-r{animation:fpRight 4.2s ease-in-out infinite}
+ .future-scene.on .ev-mask-p{animation:d 1.4s ease forwards 1.3s}
+ .future-scene.on .nm-orb{animation:spinSlow 7s linear infinite}
+ .future-scene.on .ai-n{animation:nodePulse 2.7s ease-in-out infinite}
+ .future-scene.on .ai-n2{animation-delay:.9s}
+ .future-scene.on .ai-n3{animation-delay:1.8s}
  .scene.on .title-bg path{animation:d 2.5s ease forwards}
  .scene.on .title-dot{animation:foldPulse 3s ease-in-out infinite;animation-delay:calc(2.2s + var(--d)*.4s)}
  .method-scene.on .method-conv line:nth-child(1){animation:d .5s ease forwards 1.6s}
@@ -219,6 +233,9 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @keyframes dolphLeap{0%,100%{transform:translateY(2px) rotate(12deg)}25%{transform:translateY(-6px) rotate(-18deg)}50%{transform:translateY(-9px) rotate(0deg)}75%{transform:translateY(-5px) rotate(18deg)}}
 @keyframes trunkSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
 @keyframes legWalk{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes fpLeft{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(2px)}}
+@keyframes fpRight{0%,100%{transform:translateX(1.5px)}50%{transform:translateX(-2px)}}
+@keyframes nodePulse{0%,55%,100%{transform:scale(1);opacity:.65}22%{transform:scale(1.45);opacity:1}}
 .size-viz{width:min(86vw,420px);height:clamp(135px,24vh,215px);margin:.15em auto .35em;display:block;overflow:visible}
 .scene.on>.size-viz{animation:regFade .5s ease forwards .2s}
 .size-ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:6 5;opacity:.2;r:90px;transition:r 2.5s cubic-bezier(.4,0,.2,1) .8s}
@@ -237,7 +254,7 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.title-dot,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.method-conv line,.title-bg path,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.method-node,.method-lbl,.tree-bg .tr-tips{opacity:1;transform:none}.title-dot{opacity:.35}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}.scene.on>.size-viz,.scene.on>.method-conv{animation:none!important;opacity:1}.size-ring{transition:none!important;r:34px}.size-lbl{transition:none!important;opacity:.4}.size-edges line{transition:none!important;stroke:var(--acc2);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.title-dot,.fp-l,.fp-r,.nm-orb,.ai-n,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.method-conv line,.title-bg path,.ev-mask-p,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.method-node,.method-lbl,.ai-n,.tree-bg .tr-tips{opacity:1;transform:none}.title-dot{opacity:.35}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}.scene.on>.size-viz,.scene.on>.method-conv{animation:none!important;opacity:1}.size-ring{transition:none!important;r:34px}.size-lbl{transition:none!important;opacity:.4}.size-edges line{transition:none!important;stroke:var(--acc2);opacity:1}}
 </style>
 </head>
 <body>
@@ -457,14 +474,14 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
    <text class="method-lbl" x="210" y="82" text-anchor="middle">same question?</text>
   </svg>
  </section>
- <section class="scene">
+ <section class="scene future-scene">
   <div class="tag">What could follow</div>
   <h2>Future discoveries</h2>
-  <div class="grid">
-   <div class="card" style="--n:0"><b>Shared principles</b><span>Learning and memory without identical anatomy.</span></div>
-   <div class="card" style="--n:1"><b>Evolutionary pathways</b><span>Ancient, conserved mechanisms vs independent inventions.</span></div>
-   <div class="card" style="--n:2"><b>New models</b><span>A theory of intelligence not centred on humans.</span></div>
-   <div class="card" style="--n:3"><b>Bio-inspired AI</b><span>Efficient systems modelled on compact or distributed brains.</span></div>
+  <div class="cols">
+   <div class="col" style="--n:0"><svg class="fut-ico" viewBox="0 0 44 44" aria-hidden="true"><circle class="fp-l" cx="16.5" cy="22" r="11"/><circle class="fp-r" cx="27.5" cy="22" r="11"/></svg><div class="col-ground"></div><b>Shared principles</b><span>Learning and memory without identical anatomy.</span></div>
+   <div class="col" style="--n:1"><svg class="fut-ico" viewBox="0 0 44 44" aria-hidden="true"><defs><mask id="evMask"><path class="ev-mask-p" d="M22 24 C22 17 29 13 34 8"/></mask></defs><path d="M22 38 V24 C22 17 15 13 10 8"/><path d="M22 24 C22 17 29 13 34 8" stroke-dasharray="4 3.2" mask="url(#evMask)"/></svg><div class="col-ground"></div><b>Evolutionary pathways</b><span>Ancient, conserved mechanisms vs independent inventions.</span></div>
+   <div class="col" style="--n:2"><svg class="fut-ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M35.1 17.1 A14 14 0 1 1 26.9 8.9"/><g class="nm-orb"><circle cx="22" cy="14.5" r="2"/></g></svg><div class="col-ground"></div><b>New models</b><span>A theory of intelligence not centred on humans.</span></div>
+   <div class="col" style="--n:3"><svg class="fut-ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="3"/><path d="M22 10 V5 M34 22 H39 M22 34 V39 M10 22 H5"/><path d="M20.9 18.4 L17.6 24.6 M23.1 18.4 L26.4 24.6 M18.6 26.5 H25.4"/><circle class="ai-n ai-n1" cx="22" cy="16.5" r="2"/><circle class="ai-n ai-n2" cx="16.5" cy="26.5" r="2"/><circle class="ai-n ai-n3" cx="27.5" cy="26.5" r="2"/></svg><div class="col-ground"></div><b>Bio-inspired AI</b><span>Efficient systems modelled on compact or distributed brains.</span></div>
   </div>
  </section>
  <section class="scene">
