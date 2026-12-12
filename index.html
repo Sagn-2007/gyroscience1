@@ -38,7 +38,7 @@ h2{font-size:clamp(26px,5vw,54px);margin:0 0 .5em;color:var(--acc)}
 p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 0}
 .q{font-style:italic;color:var(--mut)}
 .grid{display:grid;gap:14px;width:100%;max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:.4em}
-.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(169,180,196,.3);border-radius:16px;padding:16px 18px;text-align:left;border-top:4px solid var(--acc);opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
+.card{position:relative;background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(169,180,196,.3);border-radius:16px;padding:16px 18px;text-align:left;border-top:4px solid var(--acc);opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
 .card b{display:block;color:var(--acc);font-size:clamp(18px,2.4vw,24px);margin-bottom:.3em}
 .card span{font-size:clamp(14px,1.8vw,18px);color:var(--mut);line-height:1.4}
 .scene:not(.on) .card{animation:none}
@@ -47,7 +47,7 @@ p{font-size:clamp(17px,2.6vw,28px);max-width:900px;line-height:1.45;margin:.3em 
 #bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;transition:opacity .8s}
 #bg-ov{position:fixed;inset:0;background:rgba(10,16,28,.35);pointer-events:none;z-index:0}
 body.bee-active #bg{opacity:0;transition:opacity .8s}
-.scene>*:not(.stage-bee):not(.bee-vid):not(.bee-ov){position:relative;z-index:1}
+.scene>*:not(.stage-bee):not(.bee-vid):not(.bee-ov):not(.tree-bg){position:relative;z-index:1}
 .bee-scene{--fg:#f6ede6;--mut:var(--slate2);--acc:var(--skin);--acc2:var(--skin2);--line:var(--slate2);color:var(--fg)}
 .bee-scene>.bee-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:var(--navy);pointer-events:none}
 .bee-scene>.bee-ov{position:absolute;inset:0;background:linear-gradient(rgba(16,32,63,.55),rgba(16,32,63,.75));z-index:1;pointer-events:none}
@@ -112,28 +112,78 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @media (prefers-reduced-motion:no-preference){.scene.on .shared-hub{animation:hubPulse 2.8s ease-in-out infinite 1.4s}.scene.on .shared-core{animation:corePulse .65s ease-out 3.55s 1 forwards}}
 @keyframes hubPulse{0%,62%,100%{transform:scale(1);opacity:.3}78%{transform:scale(1.55);opacity:.95}}
 @keyframes corePulse{0%,100%{transform:scale(1)}45%{transform:scale(1.48)}}
-.card b.ico-lbl{display:flex;align-items:center;gap:8px}
-.ico{width:28px;height:28px;flex:0 0 28px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.ico-arm-a,.ico-arm-b{transform-box:fill-box;transform-origin:top center}
-.ico-crow-head{transform-box:fill-box;transform-origin:25% 75%}
-.ico-sonar{transform-box:fill-box;transform-origin:left center}
-@media (prefers-reduced-motion:no-preference){
- .scene.on .ico-arm-a{animation:armWave 3.2s ease-in-out infinite}
- .scene.on .ico-arm-b{animation:armWave 3.2s ease-in-out infinite -1.6s}
- .scene.on .ico-crow-head{animation:crowTilt 3.4s ease-in-out infinite}
- .scene.on .ico-sonar.s1{animation:sonarPing 2.2s ease-out infinite}
- .scene.on .ico-sonar.s2{animation:sonarPing 2.2s ease-out infinite .55s}
+.five-scene .cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:1040px;margin-top:.4em;animation:none!important;opacity:1!important}
+.col{position:relative;padding:0 16px;text-align:left;opacity:0;animation:pop .7s cubic-bezier(.2,1.2,.3,1) forwards;animation-delay:calc(1s + var(--n)*.35s)}
+.scene:not(.on) .col{animation:none}
+.col+.col::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--line);opacity:.3;pointer-events:none}
+.col-stage{position:relative;height:78px;width:100%}
+.col-ground{height:1px;background:var(--line);opacity:.3;margin:0 -16px 12px;pointer-events:none}
+.col b{display:block;color:var(--acc);font-size:clamp(16px,2vw,21px);margin-bottom:.3em}
+.col span{display:block;font-size:clamp(13px,1.45vw,16px);color:var(--mut);line-height:1.4}
+.walker{--w:68px;position:absolute;bottom:-10px;left:0;width:var(--w);height:var(--w);stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:visible}
+.walker *{vector-effect:non-scaling-stroke}
+.w-wing{transform-box:fill-box;transform-origin:center bottom}
+.oct-t{transform-box:fill-box;transform-origin:top center}
+.w-crow-head{transform-box:fill-box;transform-origin:20% 80%}
+.w-leap{transform-box:fill-box;transform-origin:center}
+.w-trunk{transform-box:fill-box;transform-origin:top left}
+.w-leg-a,.w-leg-b{transform-box:fill-box;transform-origin:top center}
+.five-scene{padding-top:max(4vmin,8vh);padding-bottom:60px}
+.five-scene>.tree-bg{position:relative;width:100%;max-width:1040px;height:clamp(130px,26vh,205px);margin-top:8px;pointer-events:none;z-index:0;opacity:1!important;animation:none!important;overflow:visible}
+.tree-bg path{fill:none;stroke:#D5B893;stroke-width:1.5;opacity:.45;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:360;stroke-dashoffset:360}
+.tree-bg .tr-1{stroke-width:2.5}
+.tree-bg .tr-2{stroke-width:1.7}
+.tree-bg .tr-3{stroke-width:1}
+.tree-bg .tree-halo path{stroke-width:8;opacity:.08}
+.tree-bg .tr-tips{fill:#D5B893;opacity:0}
+.tree-bg .tr-root{fill:#632024}
+.tree-bg .tr-root-ring{fill:none;stroke:#D5B893;stroke-width:1.2;opacity:.6;vector-effect:non-scaling-stroke}
+.five-scene:not(.on) .tree-bg path{animation:none;stroke-dashoffset:360}
+.five-scene:not(.on) .tree-bg .tr-tips{animation:none;opacity:0}
+@keyframes drawTree{to{stroke-dashoffset:0}}
+@media (max-width:699px){
+ .five-scene{justify-content:flex-start;overflow-y:auto;padding-top:44px;padding-bottom:24px}
+ .five-scene .cols{grid-template-columns:1fr;gap:18px}
+ .col{padding:0 4px}
+ .col+.col::before,.tree-bg{display:none}
+ .col-stage{height:70px}
+ .col-ground{margin:0 0 10px}
+ .walker{--w:64px;bottom:-9px}
 }
-@keyframes armWave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes crowTilt{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-9deg)}70%{transform:rotate(8deg)}}
-@keyframes sonarPing{0%{opacity:0;transform:scale(.8)}35%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+@media (prefers-reduced-motion:no-preference){
+ .five-scene.on .tree-bg .tr-1{animation:drawTree .55s ease forwards .45s}
+ .five-scene.on .tree-bg .tr-2{animation:drawTree .65s ease forwards .9s}
+ .five-scene.on .tree-bg .tr-3{animation:drawTree .7s ease forwards 1.35s}
+ .five-scene.on .tree-bg .tr-tips{animation:regFade .4s ease forwards 1.85s}
+ .scene.on .walker{animation:walkX var(--d) ease-in-out var(--del) infinite alternate,flipX calc(var(--d)*2) step-end var(--del) infinite}
+ .scene.on .w-bob{animation:beeBob 1.1s ease-in-out infinite alternate}
+ .scene.on .w-wing{animation:wingFlap .16s ease-in-out infinite alternate}
+ .scene.on .oct-t{animation:tentWave 1.4s ease-in-out infinite}
+ .scene.on .oct-t.t2{animation-delay:-.35s}.scene.on .oct-t.t3{animation-delay:-.7s}.scene.on .oct-t.t4{animation-delay:-1.05s}
+ .scene.on .w-hop{animation:crowHop .85s ease-in-out infinite}
+ .scene.on .w-crow-head{animation:crowHead .85s ease-in-out infinite}
+ .scene.on .w-leap{animation:dolphLeap 1.8s ease-in-out infinite}
+ .scene.on .w-trunk{animation:trunkSway 2.4s ease-in-out infinite}
+ .scene.on .w-leg-a{animation:legWalk .9s ease-in-out infinite}
+ .scene.on .w-leg-b{animation:legWalk .9s ease-in-out infinite -.45s}
+}
+@keyframes walkX{from{left:0}to{left:calc(100% - var(--w))}}
+@keyframes flipX{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes beeBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes wingFlap{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@keyframes tentWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes crowHop{0%,45%,100%{transform:translateY(0)}22%{transform:translateY(-5px)}}
+@keyframes crowHead{0%,45%,100%{transform:rotate(0deg)}22%{transform:rotate(-14deg)}72%{transform:rotate(10deg)}}
+@keyframes dolphLeap{0%,100%{transform:translateY(2px) rotate(12deg)}25%{transform:translateY(-6px) rotate(-18deg)}50%{transform:translateY(-9px) rotate(0deg)}75%{transform:translateY(-5px) rotate(18deg)}}
+@keyframes trunkSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes legWalk{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 #brand{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);opacity:.95}
 #bar{position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 4vw env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;background:var(--coffee2);color:#f6ede6;font-family:system-ui,sans-serif}
 #bar button{background:var(--skin);color:var(--coffee2);border:0;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.ico-arm-a,.ico-arm-b,.ico-crow-head,.ico-sonar{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.ico-sonar{opacity:1}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.tree-bg .tr-tips{opacity:1}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -283,16 +333,43 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
   <p>Advanced cognition may emerge by expanding the capacity of existing circuits.</p>
   <p class="q">Comparative connectomics, mapping connections across species, can test this.</p>
  </section>
- <section class="scene">
+ <section class="scene five-scene">
   <div class="tag">Who to compare</div>
   <h2>Five animal groups</h2>
-  <div class="grid">
-   <div class="card" style="--n:0"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="16" rx="5.5" ry="7"/><path d="M9.2 14.5 H18.8 M9.5 18.2 H18.5 M13 11 C9 5 4 7 6 12 C7.5 14 11 13 13 11 Z M15 11 C19 5 24 7 22 12 C20.5 14 17 13 15 11 Z M12.5 5.4 L10.5 3 M15.5 5.4 L17.5 3"/><circle cx="14" cy="7.5" r="2.5"/></svg>Bumblebees</b><span>How can a compact nervous system support flexible behaviour?</span></div>
-   <div class="card" style="--n:1"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 13 C9.5 6.5 18.5 6.5 18.5 13 C18.5 15.5 17 16.5 17 16.5 H11 C11 16.5 9.5 15.5 9.5 13 Z M12 12.5 V13 M16 12.5 V13"/><path class="ico-arm-a" d="M11 16.5 Q8 20 6 22.5 M13 16.5 Q12 21 10.5 24"/><path class="ico-arm-b" d="M15 16.5 Q16 21 17.5 24 M17 16.5 Q20 20 22 22.5"/></svg>Octopuses</b><span>How is information processed across a highly distributed nervous system?</span></div>
-   <div class="card" style="--n:2"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M6.5 22 L11 16 C12 13 15 12 17 13.5 L15 20 L6.5 22 Z M13 20.5 V24 M16 20 V24"/><g class="ico-crow-head"><path d="M14.5 13.5 C14.5 9.5 18.5 8.5 20.5 11 L24.5 12 L20.5 13.5 C20 15 18 15.5 16 14.5 M18 11.2 H18.6"/></g></svg>Crows</b><span>What neural strategies support planning and tool use?</span></div>
-   <div class="card" style="--n:3"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 19 C7 13 12 9 18 10 C20.5 10.5 21.5 12 23 12.5 C20.8 14 19 14.5 17 15 C14.5 16.5 11.5 19 8.5 21.5 L6 23 L7.5 20 L4 19 Z M12.5 10.2 L14 6.5 L16 9.8"/><path class="ico-sonar s1" d="M23.5 9.5 A3.5 3.5 0 0 1 23.5 15.5"/><path class="ico-sonar s2" d="M25.5 7.5 A6 6 0 0 1 25.5 17.5"/></svg>Dolphins</b><span>How do social environments shape the transmission of behaviour?</span></div>
-   <div class="card" style="--n:4"><b class="ico-lbl"><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 17 C5 11 9 8 15 8 C19.5 8 22 11 22 15 V19.5 C22 21 23.5 21.5 24.5 20.5 M13 10.5 C10 10.5 9.5 15.5 12.5 16.5 C15 17.2 16 14 15.5 11.5 M7.5 17.5 V23 H10.5 V18.5 M14.5 18.5 V23 H17.5 V18.5 M5 17 L3.5 20 M18.5 12 H19.1"/></svg>Elephants</b><span>Which processes support long-term social memory?</span></div>
+  <div class="cols">
+   <div class="col" style="--n:0"><div class="col-stage"><svg class="walker" style="--d:7.5s;--del:-.4s" viewBox="0 0 28 28" aria-hidden="true"><g class="w-bob"><g class="w-wing"><path d="M12 10 C9 3.5 4.5 5.5 7.5 10 Z M15 10 C15.5 3.5 20.5 5 17.5 10 Z"/></g><ellipse cx="13" cy="14" rx="7" ry="4.5"/><path d="M10 10.2 V17.8 M13.5 9.6 V18.4 M6 14 H3.5 M22.5 11.4 L25 9 M23.2 12.6 L26 11.5"/><circle cx="21" cy="13.5" r="2.6"/></g></svg></div><div class="col-ground"></div><b>Bumblebees</b><span>How can a compact nervous system support flexible behaviour?</span></div>
+   <div class="col" style="--n:1"><div class="col-stage"><svg class="walker" style="--d:9.2s;--del:-2.1s" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M12.5 9.5 H13 M16 9.5 H16.5"/><g class="oct-t t1"><path d="M9.5 14.5 Q7 19.5 5.5 24"/></g><g class="oct-t t2"><path d="M12 15.8 Q11 20 9.5 24"/></g><g class="oct-t t3"><path d="M15.5 15.8 Q16.5 20 18 24"/></g><g class="oct-t t4"><path d="M18.5 14.5 Q21 19.5 22.5 24"/></g></svg></div><div class="col-ground"></div><b>Octopuses</b><span>How is information processed across a highly distributed nervous system?</span></div>
+   <div class="col" style="--n:2"><div class="col-stage"><svg class="walker" style="--d:7.2s;--del:-1.3s" viewBox="0 0 28 28" aria-hidden="true"><g class="w-hop"><path d="M4 18 L10 15 C11.5 12.5 15 12 17 14 L15.5 19.5 L4 18 Z M12 19.5 V24 M15.5 19.5 V24 M10.5 24 H13 M14 24 H16.5"/><g class="w-crow-head"><path d="M15.5 14 C15.5 9.5 19.5 9 21 11.5 L25.5 12.5 L21 14 C20 15.2 17.5 15.5 15.5 14 Z M19 11.4 H19.6"/></g></g></svg></div><div class="col-ground"></div><b>Crows</b><span>What neural strategies support planning and tool use?</span></div>
+   <div class="col" style="--n:3"><div class="col-stage"><svg class="walker" style="--d:8.6s;--del:-3.5s" viewBox="0 0 28 28" aria-hidden="true"><g class="w-leap"><path d="M3 18 C6.5 14 11 11.5 17.5 12.5 C20.5 13 23 14.5 25.5 15 C23 16.5 20.5 16.8 18 17 C15 18.2 11 19.5 7 20.5 L4 22.5 L5.5 19.5 L3 18 Z M12 12.2 L13.5 8 L15.8 12 M19.5 14.2 H20.1"/></g></svg></div><div class="col-ground"></div><b>Dolphins</b><span>How do social environments shape the transmission of behaviour?</span></div>
+   <div class="col" style="--n:4"><div class="col-stage"><svg class="walker" style="--d:9.8s;--del:-4.8s" viewBox="0 0 28 28" aria-hidden="true"><path d="M4.5 16 C4.5 10.5 8 7.5 13.5 7.5 C15.5 7.5 16.8 6.5 18.5 6.8 C20.8 7.2 21.8 9.2 21.5 12 M7 17.5 H18.5 M14.5 8.8 C11.8 8.8 11.2 14.2 13.8 15 C16 15.6 17 12.8 16.5 9.8 M4.5 14.5 L2.8 18.5 M19 9.5 H19.6 M20.5 14.2 Q22.8 14.5 23.6 13.2"/><g class="w-trunk"><path d="M21.2 11.5 C22.5 14.5 22.8 18.5 24.5 20.8 C25.8 22.4 27.6 21.6 27.4 19.8 C27.2 18.5 25.8 18.4 25.6 19.4"/></g><g class="w-leg-a"><path d="M7 17.5 V24 H8.6 M16 17.5 V24 H17.6"/></g><g class="w-leg-b"><path d="M9.8 17.5 V24 H11.4 M18.6 17.5 V24 H20.2"/></g></svg></div><div class="col-ground"></div><b>Elephants</b><span>Which processes support long-term social memory?</span></div>
   </div>
+  <svg class="tree-bg" viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true">
+   <g class="tree-halo">
+    <path class="tr-1" d="M500 222 C500 198 498 176 500 152"/>
+    <path class="tr-2" d="M500 152 C430 146 310 124 220 96"/>
+    <path class="tr-2" d="M500 152 C570 146 660 128 740 102"/>
+    <path class="tr-2" d="M740 102 C765 88 785 76 805 64"/>
+    <path class="tr-3" d="M220 96 C170 80 122 52 100 14"/>
+    <path class="tr-3" d="M220 96 C255 80 286 52 300 14"/>
+    <path class="tr-3" d="M740 102 C655 92 545 64 500 14"/>
+    <path class="tr-3" d="M805 64 C760 52 722 36 700 14"/>
+    <path class="tr-3" d="M805 64 C848 52 882 36 900 14"/>
+   </g>
+   <path class="tr-1" d="M500 222 C500 198 498 176 500 152"/>
+   <path class="tr-2" d="M500 152 C430 146 310 124 220 96"/>
+   <path class="tr-2" d="M500 152 C570 146 660 128 740 102"/>
+   <path class="tr-2" d="M740 102 C765 88 785 76 805 64"/>
+   <path class="tr-3" d="M220 96 C170 80 122 52 100 14"/>
+   <path class="tr-3" d="M220 96 C255 80 286 52 300 14"/>
+   <path class="tr-3" d="M740 102 C655 92 545 64 500 14"/>
+   <path class="tr-3" d="M805 64 C760 52 722 36 700 14"/>
+   <path class="tr-3" d="M805 64 C848 52 882 36 900 14"/>
+   <g class="tr-tips">
+    <circle cx="100" cy="14" r="3"/><circle cx="300" cy="14" r="3"/><circle cx="500" cy="14" r="3"/><circle cx="700" cy="14" r="3"/><circle cx="900" cy="14" r="3"/>
+   </g>
+   <circle class="tr-root-ring" cx="500" cy="222" r="7"/>
+   <circle class="tr-root" cx="500" cy="222" r="4"/>
+  </svg>
  </section>
  <section class="scene">
   <div class="tag">Method</div>
