@@ -184,13 +184,25 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
 @keyframes dolphLeap{0%,100%{transform:translateY(2px) rotate(12deg)}25%{transform:translateY(-6px) rotate(-18deg)}50%{transform:translateY(-9px) rotate(0deg)}75%{transform:translateY(-5px) rotate(18deg)}}
 @keyframes trunkSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
 @keyframes legWalk{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.size-viz{width:min(86vw,420px);height:clamp(135px,24vh,215px);margin:.15em auto .35em;display:block;overflow:visible}
+.scene.on>.size-viz{animation:regFade .5s ease forwards .2s}
+.size-ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:6 5;opacity:.2;r:90px;transition:r 2.5s cubic-bezier(.4,0,.2,1) .8s}
+.scene.on .size-ring{r:34px}
+.scene:not(.on) .size-ring{transition:none;r:90px}
+.size-lbl{fill:var(--mut);font:13px/1 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:1;transition:opacity .6s ease 3.3s}
+.scene.on .size-lbl{opacity:.4}
+.scene:not(.on) .size-lbl{transition:none;opacity:1}
+.size-edges line{stroke:var(--line);stroke-width:1.15;stroke-linecap:round;opacity:.5;transition:stroke 2.2s ease 1.3s,opacity 2.2s ease 1.3s}
+.scene.on .size-edges line{stroke:var(--acc2);opacity:1}
+.scene:not(.on) .size-edges line{transition:none;stroke:var(--line);opacity:.5}
+.size-nodes circle{fill:var(--acc)}
 #brand{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;color:var(--acc);opacity:.95}
 #bar{position:fixed;z-index:5;left:0;right:0;bottom:0;height:64px;padding:0 4vw env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;background:var(--coffee2);color:#f6ede6;font-family:system-ui,sans-serif}
 #bar button{background:var(--skin);color:var(--coffee2);border:0;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
 #track{flex:1;height:7px;background:var(--slate);border-radius:4px;overflow:hidden;cursor:pointer}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--skin),var(--skin2))}
 #cnt{font-size:13px;color:var(--slate2);min-width:48px;text-align:right}
-@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.tree-bg .tr-tips{opacity:1;transform:none}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bee-wing,.reg-arrow,.reg-flower,.reg-reward,.reg-arrow-wrap,.reg-mb,.reg-cc,.shared-hub,.shared-core,.net circle.n,.net circle.n-new,.walker,.w-bob,.w-wing,.oct-t,.w-hop,.w-crow-head,.w-leap,.w-trunk,.w-leg-a,.w-leg-b,.five-scene.on .tree-bg .tr-tips{animation:none!important}.regions-out,.regions-mid,.regions line.reg-lead,.shared line,.net line,.net .net-new-ln line,.tree-bg path{animation:none!important;stroke-dashoffset:0}.reg-flower,.reg-reward,.reg-arrow-wrap,.net circle.n-new,.tree-bg .tr-tips{opacity:1;transform:none}.reg-mb{fill-opacity:.6}.reg-cc{fill-opacity:.42}.reg-lbl{transition:none!important;opacity:1}.scene.on>.size-viz{animation:none!important;opacity:1}.size-ring{transition:none!important;r:34px}.size-lbl{transition:none!important;opacity:.4}.size-edges line{transition:none!important;stroke:var(--acc2);opacity:1}}
 </style>
 </head>
 <body>
@@ -402,6 +414,27 @@ body.bee-active #bg{opacity:0;transition:opacity .8s}
  <section class="scene">
   <div class="tag">The takeaway</div>
   <h1>Size isn’t <em>everything</em></h1>
+  <svg class="size-viz" viewBox="0 0 420 220" aria-hidden="true">
+   <circle class="size-ring" cx="210" cy="96" r="90"/>
+   <g class="size-edges">
+    <line x1="204" y1="92" x2="201" y2="102"/><line x1="204" y1="92" x2="215" y2="91"/><line x1="204" y1="92" x2="212" y2="102"/><line x1="204" y1="92" x2="191" y2="85"/>
+    <line x1="215" y1="91" x2="212" y2="102"/><line x1="215" y1="91" x2="222" y2="82"/><line x1="215" y1="91" x2="225" y2="103"/><line x1="212" y1="102" x2="201" y2="102"/>
+    <line x1="212" y1="102" x2="225" y2="103"/><line x1="201" y1="102" x2="193" y2="113"/><line x1="201" y1="102" x2="187" y2="100"/><line x1="210" y1="74" x2="198" y2="77"/>
+    <line x1="210" y1="74" x2="222" y2="82"/><line x1="215" y1="91" x2="210" y2="74"/><line x1="204" y1="92" x2="210" y2="74"/><line x1="222" y1="82" x2="233" y2="91"/>
+    <line x1="204" y1="92" x2="222" y2="82"/><line x1="233" y1="91" x2="225" y2="103"/><line x1="215" y1="91" x2="233" y2="91"/><line x1="212" y1="102" x2="233" y2="91"/>
+    <line x1="225" y1="103" x2="221" y2="117"/><line x1="221" y1="117" x2="207" y2="120"/><line x1="212" y1="102" x2="221" y2="117"/><line x1="207" y1="120" x2="193" y2="113"/>
+    <line x1="212" y1="102" x2="207" y2="120"/><line x1="201" y1="102" x2="207" y2="120"/><line x1="193" y1="113" x2="187" y2="100"/><line x1="212" y1="102" x2="193" y2="113"/>
+    <line x1="187" y1="100" x2="191" y2="85"/><line x1="204" y1="92" x2="187" y2="100"/><line x1="191" y1="85" x2="198" y2="77"/><line x1="201" y1="102" x2="191" y2="85"/>
+    <line x1="204" y1="92" x2="198" y2="77"/><line x1="215" y1="91" x2="198" y2="77"/>
+   </g>
+   <g class="size-nodes">
+    <circle cx="204" cy="92" r="3"/><circle cx="215" cy="91" r="3"/><circle cx="212" cy="102" r="3"/><circle cx="201" cy="102" r="3"/>
+    <circle cx="210" cy="74" r="3"/><circle cx="222" cy="82" r="3"/><circle cx="233" cy="91" r="3"/><circle cx="225" cy="103" r="3"/>
+    <circle cx="221" cy="117" r="3"/><circle cx="207" cy="120" r="3"/><circle cx="193" cy="113" r="3"/><circle cx="187" cy="100" r="3"/>
+    <circle cx="191" cy="85" r="3"/><circle cx="198" cy="77" r="3"/>
+   </g>
+   <text class="size-lbl" x="210" y="208" text-anchor="middle">Brain size</text>
+  </svg>
   <p>Intelligence is not captured by brain size alone.</p>
   <p class="q">Connect what animals do with how their circuits compute, without assuming similar behaviour means identical minds.</p>
  </section>
